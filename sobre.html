@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre Mim & Galeria - IMEP</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <!-- Navegação Estilo W3Schools -->
+    <div class="navbar w3-navbar">
+        <a href="index.html">Menu Principal</a>
+        <a href="compras.html">Compras Online</a>
+        <a href="ex18.html">Viagem em Grupo (Ex. 18)</a>
+        <a href="sobre.html" class="active">Sobre Mim & Galeria</a>
+    </div>
+
+    <div class="container animado-fade">
+        <!-- Seção Perfil / CV estilo W3Card -->
+        <div class="w3-card cv-box">
+            <h2>Sobre Mim & CV</h2>
+            
+            <img id="fotoCV" src="fotooo.jpeg" alt="Sua Foto de Perfil" class="cv-foto">
+            
+            <h3 style="color: #003366;">NIHOKILY OSVALDO NHANTUMBO</h3>
+            <p><strong>Qualificação:</strong> CV5 – Programação em Aplicações Web</p>
+            <p><strong>Competências:</strong> HTML5, CSS3, JavaScript, Validação de Dados, Manipulação DOM.</p>
+        </div>
+
+        <hr class="w3-hr">
+
+        <!-- Seção Galeria Familiar com Slideshow W3Schools (Fade Transition) -->
+        <div class="w3-card galeria-box">
+            <h2>Galeria Familiar</h2>
+            
+            <!-- Slideshow Container W3Schools -->
+            <div class="slideshow-container">
+
+                <div class="mySlides w3-fade-anim">
+                    <div class="numbertext">1 / 3</div>
+                    <img src="FOTO FAMILIA.jpg" alt="Foto Familiar 1" style="width:100%">
+                    <div class="text">Foto Principal</div>
+                </div>
+
+                <div class="mySlides w3-fade-anim">
+                    <div class="numbertext">2 / 3</div>
+                    <img src="FOTO FAMILIA2.jpeg" alt="Foto Familiar 2" style="width:100%">
+                    <div class="text">Momento Especial 2</div>
+                </div>
+
+               
+
+                <!-- Botões Anterior e Próximo -->
+                <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+                <a class="next" onclick="plusSlides(1)">&#10095;</a>
+            </div>
+            <br>
+
+            <!-- Pontos (Dots) do Slideshow -->
+            <div style="text-align:center; margin-bottom: 15px;">
+                <span class="dot" onclick="currentSlide(1)"></span> 
+                <span class="dot" onclick="currentSlide(2)"></span> 
+                <span class="dot" onclick="currentSlide(3)"></span> 
+            </div>
+
+            <!-- Legenda Animada da Esquerda para a Direita -->
+            <div class="legenda-animada-box">
+                <span class="legenda-animada">Momento especial reunido em família - Recordações inesquecíveis do nosso percurso!</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script W3Schools com Transição Automática e Manual -->
+    <script>
+        let slideIndex = 0;
+        let timer;
+        showSlides();
+
+        function plusSlides(n) {
+            clearTimeout(timer);
+            showSlidesManual(slideIndex += n);
+        }
+
+        function currentSlide(n) {
+            clearTimeout(timer);
+            showSlidesManual(slideIndex = n);
+        }
+
+        function showSlidesManual(n) {
+            let i;
+            let slides = document.getElementsByClassName("mySlides");
+            let dots = document.getElementsByClassName("dot");
+            if (n > slides.length) {slideIndex = 1}    
+            if (n < 1) {slideIndex = slides.length}
+            for (i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";  
+            }
+            for (i = 0; i < dots.length; i++) {
+                dots[i].className = dots[i].className.replace(" active-dot", "");
+            }
+            slides[slideIndex-1].style.display = "block";  
+            dots[slideIndex-1].className += " active-dot";
+            
+            // Reinicia o temporizador automático após a ação manual
+            timer = setTimeout(showSlides, 4000);
+        }
+
+        function showSlides() {
+            let i;
+            let slides = document.getElementsByClassName("mySlides");
+            let dots = document.getElementsByClassName("dot");
+            for (i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";  
+            }
+            slideIndex++;
+            if (slideIndex > slides.length) {slideIndex = 1}    
+            for (i = 0; i < dots.length; i++) {
+                dots[i].className = dots[i].className.replace(" active-dot", "");
+            }
+            slides[slideIndex-1].style.display = "block";  
+            dots[slideIndex-1].className += " active-dot";
+            
+            // Muda de imagem a cada 4 segundos
+            timer = setTimeout(showSlides, 4000); 
+        }
+    </script>
+
+</body>
+</html>

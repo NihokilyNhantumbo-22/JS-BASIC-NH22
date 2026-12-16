@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 18 - Viagem em Grupo</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <div class="navbar">
+        <a href="index.html">Menu Principal</a>
+        <a href="compras.html">Compras Online</a>
+        <a href="ex18.html">Viagem em Grupo (Ex. 18)</a>
+        <a href="sobre.html">Sobre Mim & Galeria</a>
+    </div>
+
+    <div class="container animado-fade">
+        <h2 style="color: #003366; margin-bottom: 20px;">Exercício 18 - Custo de Viagem em Grupo</h2>
+
+        <div class="form-group">
+            <label for="selectPacote">Selecione o Pacote de Viagem:</label>
+            <select id="selectPacote">
+                <option value="">-- Selecione o pacote --</option>
+                <option value="500">Pacote Prata - 500.00 MT</option>
+                <option value="1000">Pacote Ouro - 1.000.00 MT</option>
+                <option value="1500">Pacote Diamante - 1.500.00 MT</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="numViajantes">Número de Participantes/Viajantes:</label>
+            <input type="text" id="numViajantes" placeholder="Exemplo: 55">
+        </div>
+
+        <button class="btn-acao" onclick="calcularViagem()">Calcular Custo Total da Viagem</button>
+
+        <div id="msgErroEx18" class="erro"></div>
+        <div id="resultadoFaturaEx18" class="resultado-fatura" style="display: none;"></div>
+    </div>
+
+    <!-- Script do Exercício 18 associado via src -->
+    <script src="ex18.js"></script>
+</body>
+</html>

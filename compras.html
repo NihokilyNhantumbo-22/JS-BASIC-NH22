@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compras Online - IMEP</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <div class="navbar w3-navbar">
+        <a href="index.html">Menu Principal</a>
+        <a href="compras.html" class="active">Compras Online</a>
+        <a href="ex18.html">Viagem em Grupo (Ex. 18)</a>
+        <a href="sobre.html">Sobre Mim & Galeria</a>
+    </div>
+
+    <div class="container animado-fade">
+        <h2 style="color: #003366; margin-bottom: 20px;">Formulário de Compras Online</h2>
+        
+        <div class="form-group">
+            <label for="comboProduto">Selecione o Produto (7 Opções):</label>
+            <select id="comboProduto">
+                <option value="">-- Selecione um produto --</option>
+                <option value="Laptop|50000">Laptop - 50.000,00 MT</option>
+                <option value="Smartphone|25000">Smartphone - 25.000,00 MT</option>
+                <option value="Teclado|1500">Teclado - 1.500,00 MT</option>
+                <option value="Mouse|800">Mouse - 800,00 MT</option>
+                <option value="Monitor|12000">Monitor - 12.000,00 MT</option>
+                <option value="Fone de Ouvido|2500">Fone de Ouvido - 2.500,00 MT</option>
+                <option value="Impressora|8500">Impressora - 8.500,00 MT</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="txtQuantidade">Quantidade (Máximo 10):</label>
+            <input type="number" id="txtQuantidade" placeholder="Digite a quantidade">
+        </div>
+
+        <button class="btn-acao" onclick="adicionarProduto()">Adicionar Produto ao Carrinho</button>
+
+        <div id="msgErroCompras" class="erro"></div>
+        <div id="msgSucessoCompras" class="sucesso"></div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Produto</th>
+                    <th>Preço Unitário</th>
+                    <th>Qtd</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+            <tbody id="corpoTabela"></tbody>
+        </table>
+
+        <h3 style="margin-top: 20px; text-align: right; color: #003366;" id="txtTotalCompras">Total a Pagar: 0.00 MT</h3>
+    </div>
+
+    <script src="compras.js"></script>
+</body>
+</html>
